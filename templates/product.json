@@ -42,7 +42,7 @@
         "custom_liquid_H9DXEK": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<ul><li>Glass Skin in 3 Steps — de-puff, flood with collagen, glow. Morning to night, nothing else to buy.</li><li>Low-Molecular Collagen — small enough to absorb into skin instead of sitting on the surface.</li><li>Visible in 90 Seconds — the sculpting step works before your coffee does.</li><li>Cash on Delivery, Free Shipping — anywhere in Lebanon, 5–7 days, pay the driver.</li></ul>"
+            "custom_liquid": "<ul>\n{%- case product.handle -%}\n{%- when 'face-massager-brush' -%}\n<li>De-puffs your face in 90 seconds — before your coffee.</li>\n<li>Thumb-notch grip, ultra-soft curved bristles.</li>\n<li>No product needed — use on clean, dry skin.</li>\n{%- when 'bio-collagen-facial-mask-4pcs' -%}\n<li>Overnight hydrogel mask — peel off in the morning, no rinse.</li>\n<li>Low-molecular collagen for a plump, dewy look.</li>\n<li>4 sheets · use 2–3 times a week.</li>\n{%- when 'the-glass-skin-ritual-complete-k-beauty-set' -%}\n<li>Brush, mask and balm — your full routine, morning to night.</li>\n<li>$44.99 instead of $57.97 bought separately.</li>\n{%- when 'beauty-of-joseon-relief-sun-spf50-rice-probiotics-50ml' -%}\n<li>SPF50+ PA++++ daily protection.</li>\n<li>Light, no white cast — suits oily and combination skin.</li>\n<li>Last step of your morning routine.</li>\n{%- endcase -%}\n{%- if product.handle == 'the-glass-skin-ritual-complete-k-beauty-set' -%}\n<li>Cash on delivery · FREE delivery anywhere in Lebanon · 5–7 working days.</li>\n{%- else -%}\n<li>Cash on delivery · $5 delivery on 1 item, FREE on 2+ · 5–7 working days.</li>\n{%- endif -%}\n</ul>\n"
           }
         },
         "variant_picker": {
