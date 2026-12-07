@@ -468,6 +468,7 @@
     </div>
   </div>
 
+  {%- assign card_cheapest = card_product.variants | sort: 'price' | first -%}
   <div class="card__badge">
     {%- if card_product.metafields.theme.label.value != blank -%}
       {%- capture badge_styles -%}
@@ -486,7 +487,7 @@
       <span class="badge badge--soldout" aria-hidden="true">
         {{ 'products.product.sold_out' | t }}
       </span>
-    {%- elsif card_product.compare_at_price > card_product.price -%}
+    {%- elsif card_cheapest.compare_at_price > card_cheapest.price -%}
       {%- assign on_sale_text = 'products.product.on_sale' | t -%}
       {%- if on_sale_text != blank and settings.sale_badge_basis != 'disable' -%}
         <span class="badge badge--onsale" aria-hidden="true">
@@ -494,12 +495,12 @@
           {%- when 'text' -%}
             {{ 'products.product.on_sale' | t }}
           {%- when 'percentage' -%}
-            &#8211;{{ card_product.compare_at_price | minus: card_product.price | times: 100.0 | divided_by: card_product.compare_at_price | ceil }}%
+            &#8211;{{ card_cheapest.compare_at_price | minus: card_cheapest.price | times: 100.0 | divided_by: card_cheapest.compare_at_price | ceil }}%
           {%- when 'value' -%}
-            &#8211;{% if settings.currency_code_enabled %}{{ card_product.compare_at_price | minus: card_product.price | money_with_currency }}{% else %}{{ card_product.compare_at_price | minus: card_product.price | money }}{% endif %}
+            &#8211;{% if settings.currency_code_enabled %}{{ card_cheapest.compare_at_price | minus: card_cheapest.price | money_with_currency }}{% else %}{{ card_cheapest.compare_at_price | minus: card_cheapest.price | money }}{% endif %}
           {%- else %}
             {%- if card_product.variants.size == 1 -%}
-              &#8211;{{ card_product.compare_at_price | minus: card_product.price | times: 100.0 | divided_by: card_product.compare_at_price | ceil }}%
+              &#8211;{{ card_cheapest.compare_at_price | minus: card_cheapest.price | times: 100.0 | divided_by: card_cheapest.compare_at_price | ceil }}%
             {%- else -%}
               {{ 'products.product.on_sale' | t }}
             {%- endif -%}

@@ -19,12 +19,16 @@
   endif
 
   assign compare_at_price = target.compare_at_price
+  if target == product
+    assign cheapest_variant = product.variants | sort: 'price' | first
+    assign compare_at_price = cheapest_variant.compare_at_price
+  endif
   assign price = target.price | default: 1999
   assign available = target.available | default: false
 -%}
 {%- capture money_price -%}
   {%- if target == product and product.price_varies -%}
-    {%- if compare_at_price > price and available -%}
+    {%- if available -%}
       {%- capture from_price -%}
         <price-money><bdi>{% if settings.currency_code_enabled %}{{ price | money_with_currency }}{% else %}{{ price | money }}{% endif %}</bdi></price-money>
       {%- endcapture -%}
@@ -104,7 +108,7 @@
       <span class="badge price__badge-sold-out" aria-hidden="true">
         {{ 'products.product.sold_out' | t }}
       </span>
-    {%- elsif target.compare_at_price > target.price -%}
+    {%- elsif compare_at_price > price -%}
       {%- assign on_sale_text = 'products.product.on_sale' | t -%}
       {%- if on_sale_text != blank and sale_badge_basis != 'disable' -%}
         <span class="badge price__badge-sale" aria-hidden="true">
@@ -112,12 +116,12 @@
           {%- when 'text' -%}
             {{ 'products.product.on_sale' | t }}
           {%- when 'percentage' -%}
-            &#8211;{{ target.compare_at_price | minus: target.price | times: 100.0 | divided_by: target.compare_at_price | ceil }}%
+            &#8211;{{ compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | ceil }}%
           {%- when 'value' -%}
-            &#8211;{% if settings.currency_code_enabled %}{{ target.compare_at_price | minus: target.price | money_with_currency }}{% else %}{{ target.compare_at_price | minus: target.price | money }}{% endif %}
+            &#8211;{% if settings.currency_code_enabled %}{{ compare_at_price | minus: price | money_with_currency }}{% else %}{{ compare_at_price | minus: price | money }}{% endif %}
           {%- else %}
             {%- if product.variants.size == 1 -%}
-              &#8211;{{ target.compare_at_price | minus: target.price | times: 100.0 | divided_by: target.compare_at_price | ceil }}%
+              &#8211;{{ compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | ceil }}%
             {%- else -%}
               {{ 'products.product.on_sale' | t }}
             {%- endif -%}
